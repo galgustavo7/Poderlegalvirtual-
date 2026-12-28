@@ -1,0 +1,6 @@
+{
+  "name": "PoderLegalVirtual",
+  "description": "Plataforma jurídica asíncrona de consulta rápida de expedientes, monitoreo de acuerdos, colas prioritarias e idempotencia inspirada en arquitectura Laravel 13 + Vue.js.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

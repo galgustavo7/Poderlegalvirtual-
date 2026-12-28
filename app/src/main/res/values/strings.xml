@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">PoderLegalVirtual</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_cases">Expedientes</string>
+    <string name="nav_queues">Colas</string>
+    <string name="nav_rules">Reglas</string>
+    <string name="brand_title">PoderLegalVirtual</string>
+    <string name="brand_subtitle">Arquitectura asíncrona Laravel 13 + Vue.js · Consola local</string>
+    <string name="hero_badge">Entorno de simulación local</string>
+    <string name="hero_headline">Justicia en tiempo real sin bloquear al usuario</string>
+    <string name="hero_cta">Ejecutar flujo completo</string>
+    <string name="blueprint_button">Blueprint</string>
+    <string name="search_placeholder">Buscar expediente, actor o juzgado...</string>
+    <string name="watch_rule_add">Nueva regla</string>
+    <string name="empty_rules_title">Sin reglas de monitoreo</string>
+    <string name="empty_rules_body">Crea una regla por número de expediente o palabra clave para activar el motor de cruce asíncrono.</string>
+    <string name="empty_cases_title">Sin coincidencias en el índice</string>
+    <string name="empty_cases_body">Ajusta la búsqueda o limpia los filtros de materia y entidad federativa.</string>
+    <string name="empty_failed_title">Cola failed_jobs limpia</string>
+    <string name="empty_failed_body">Todos los trabajos asíncronos se completaron correctamente o fueron reintentados.</string>
+    <string name="cd_hero_banner">Ilustración arquitectónica judicial y flujo de datos</string>
+    <string name="cd_blueprint">Abrir diagrama y especificaciones de arquitectura</string>
+    <string name="cd_clear_search">Limpiar búsqueda</string>
+    <string name="cd_add_rule">Agregar regla de monitoreo</string>
+    <string name="cd_delete_rule">Eliminar regla</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="cd_retry_job">Reintentar trabajo fallido</string>
+</resources>
