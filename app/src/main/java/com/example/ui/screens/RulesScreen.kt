@@ -68,6 +68,7 @@ fun RulesScreen(
     onToggleRule: (Long, Boolean) -> Unit,
     onDeleteRule: (Long) -> Unit,
     onOpenBlueprint: () -> Unit,
+    onOpenSqlSchemas: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var selectedSegment by remember { mutableIntStateOf(0) } // 0 = Reglas, 1 = Alertas enviadas
@@ -177,21 +178,27 @@ fun RulesScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Referencia Laravel 13 + Vue.js",
+                                text = "MySQL 8.4 · PostgreSQL 17",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Revisa la config de Horizon, Supervisor e idempotencia",
+                                text = "Esquemas de particionado, índices y cruce de datos",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
-                        OutlinedButton(onClick = onOpenBlueprint) {
-                            Icon(Icons.Outlined.Architecture, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Ver")
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            OutlinedButton(
+                                onClick = onOpenSqlSchemas,
+                                modifier = Modifier.testTag("rules_open_sql_button")
+                            ) {
+                                Text("SQL")
+                            }
+                            OutlinedButton(onClick = onOpenBlueprint) {
+                                Icon(Icons.Outlined.Architecture, contentDescription = null, modifier = Modifier.size(16.dp))
+                            }
                         }
                     }
                 }

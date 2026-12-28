@@ -68,6 +68,9 @@ class PoderLegalViewModel(application: Application) : AndroidViewModel(applicati
     private val _showBlueprint = MutableStateFlow(false)
     val showBlueprint: StateFlow<Boolean> = _showBlueprint.asStateFlow()
 
+    private val _showSqlSchemas = MutableStateFlow(false)
+    val showSqlSchemas: StateFlow<Boolean> = _showSqlSchemas.asStateFlow()
+
     private val _pipelineState = MutableStateFlow(PipelineUiState())
     val pipelineState: StateFlow<PipelineUiState> = _pipelineState.asStateFlow()
 
@@ -167,6 +170,14 @@ class PoderLegalViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setBlueprintVisible(visible: Boolean) {
         _showBlueprint.value = visible
+    }
+
+    fun setSqlSchemasVisible(visible: Boolean) {
+        _showSqlSchemas.value = visible
+    }
+
+    fun showMessage(message: String) {
+        _snackbarMessage.value = message
     }
 
     fun consumeSnackbar() {

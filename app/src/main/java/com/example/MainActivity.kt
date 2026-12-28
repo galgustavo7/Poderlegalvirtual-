@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.components.BlueprintModalSheet
+import com.example.ui.components.SqlSchemaSheet
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.ExpedientesScreen
 import com.example.ui.screens.QueuesScreen
@@ -85,6 +86,7 @@ private val Destinations = listOf(
 private fun PoderLegalApp(viewModel: PoderLegalViewModel = viewModel()) {
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
     val showBlueprint by viewModel.showBlueprint.collectAsStateWithLifecycle()
+    val showSqlSchemas by viewModel.showSqlSchemas.collectAsStateWithLifecycle()
     val cacheTelemetry by viewModel.cacheTelemetry.collectAsStateWithLifecycle()
     val totalAcuerdos by viewModel.totalAcuerdosCount.collectAsStateWithLifecycle()
     val sentAlerts by viewModel.sentAlertsCount.collectAsStateWithLifecycle()
@@ -192,6 +194,7 @@ private fun PoderLegalApp(viewModel: PoderLegalViewModel = viewModel()) {
                             queueSummaries = queueSummaries,
                             onRunPipeline = viewModel::runFullPipeline,
                             onOpenBlueprint = { viewModel.setBlueprintVisible(true) },
+                            onOpenSqlSchemas = { viewModel.setSqlSchemasVisible(true) },
                             onNavigate = viewModel::selectTab
                         )
 
@@ -233,7 +236,8 @@ private fun PoderLegalApp(viewModel: PoderLegalViewModel = viewModel()) {
                             onAddRule = viewModel::addWatchRule,
                             onToggleRule = viewModel::toggleWatchRule,
                             onDeleteRule = viewModel::deleteWatchRule,
-                            onOpenBlueprint = { viewModel.setBlueprintVisible(true) }
+                            onOpenBlueprint = { viewModel.setBlueprintVisible(true) },
+                            onOpenSqlSchemas = { viewModel.setSqlSchemasVisible(true) }
                         )
                     }
                 }
@@ -243,6 +247,13 @@ private fun PoderLegalApp(viewModel: PoderLegalViewModel = viewModel()) {
 
     if (showBlueprint) {
         BlueprintModalSheet(onDismiss = { viewModel.setBlueprintVisible(false) })
+    }
+
+    if (showSqlSchemas) {
+        SqlSchemaSheet(
+            onDismiss = { viewModel.setSqlSchemasVisible(false) },
+            onCopied = { msg -> viewModel.showMessage(msg) }
+        )
     }
 }
 

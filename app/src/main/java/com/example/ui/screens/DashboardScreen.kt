@@ -81,6 +81,7 @@ fun DashboardScreen(
     queueSummaries: List<QueueSummary>,
     onRunPipeline: () -> Unit,
     onOpenBlueprint: () -> Unit,
+    onOpenSqlSchemas: () -> Unit,
     onNavigate: (AppTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -133,6 +134,7 @@ fun DashboardScreen(
             item {
                 ArchitectureLayersStrip(
                     onOpenBlueprint = onOpenBlueprint,
+                    onOpenSqlSchemas = onOpenSqlSchemas,
                     onOpenCases = { onNavigate(AppTab.CASES) }
                 )
             }
@@ -627,6 +629,7 @@ private fun PriorityQueuesPreviewCard(
 @Composable
 private fun ArchitectureLayersStrip(
     onOpenBlueprint: () -> Unit,
+    onOpenSqlSchemas: () -> Unit,
     onOpenCases: () -> Unit
 ) {
     Surface(
@@ -636,30 +639,37 @@ private fun ArchitectureLayersStrip(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Capas Activas en Esta Plataforma",
+                text = "Capas Activas y Esquemas SQL",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "1. Cliente rápido  ·  2. API + Caché LRU  ·  3. Índice paginado  ·  4. Colas Horizon + Idempotencia",
+                text = "1. Cliente rápido  ·  2. API + Caché LRU  ·  3. MySQL / PostgreSQL  ·  4. Colas Horizon",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
             )
             Spacer(modifier = Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = onOpenCases,
+                    onClick = onOpenSqlSchemas,
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    modifier = Modifier.testTag("open_cases_cta")
+                    modifier = Modifier.testTag("open_sql_schemas_button")
                 ) {
-                    Text("Consultar expedientes")
+                    Text("SQL MySQL / PG")
                 }
                 OutlinedButton(
                     onClick = onOpenBlueprint,
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                 ) {
-                    Text("Ver Laravel + Vue")
+                    Text("Blueprint")
+                }
+                OutlinedButton(
+                    onClick = onOpenCases,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.testTag("open_cases_cta")
+                ) {
+                    Text("Expedientes")
                 }
             }
         }
